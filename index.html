@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANVARJON &amp; DILRABO — Nikoh To‘yi Taklifnomasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #0b3b2e;
+      --emerald-dark: #06241c;
+      --gold: #c9a24d;
+      --gold-light: #ebd292;
+      --ivory: #fbf8f1;
+      --ink: #1b2421;
+      --muted: #55625d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #134e3e 0%, var(--emerald-dark) 72%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 24px 14px 64px;
+    }
+
+    .envelope-screen {
+      max-width: 540px;
+      margin: 24px auto;
+      background: linear-gradient(160deg, #104537, #072920);
+      border: 2px solid rgba(201, 162, 77, 0.55);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--ivory);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      z-index: 20;
+    }
+
+    .envelope-label {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .envelope-names {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(28px, 7vw, 42px);
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+
+    .seal-btn {
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-light);
+      background: radial-gradient(circle at 30% 30%, #e4be67, #9e7728);
+      color: #161106;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease;
+      position: relative;
+      z-index: 9999;
+      margin: 0 auto 20px;
+    }
+
+    .seal-btn:hover { transform: scale(1.05); }
+    .seal-btn:active { transform: scale(0.97); }
+
+    .open-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #14221d;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      cursor: pointer;
+      position: relative;
+      z-index: 9999;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-wrap {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--ivory);
+      border-radius: 26px;
+      border: 2px solid rgba(201, 162, 77, 0.65);
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-wrap.active { display: block; animation: fadeIn 0.45s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(155deg, #0b3b2e 0%, #06241c 100%);
+      color: #fff;
+      padding: 36px 24px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .music-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--gold-light);
+      border: 1px solid rgba(235, 210, 146, 0.5);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .hero-tag {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .hero-names {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(30px, 7.5vw, 48px);
+      line-height: 1.2;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .hero-date {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--gold-light);
+    }
+
+    .section {
+      padding: 26px 22px;
+      border-bottom: 1px solid rgba(201, 162, 77, 0.28);
+    }
+
+    .section:last-child { border-bottom: none; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--emerald);
+      margin-bottom: 12px;
+    }
+
+    .text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .time-box {
+      background: #fff;
+      border: 1px solid rgba(201, 162, 77, 0.45);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .time-num {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .time-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--emerald);
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--emerald);
+    }
+  </style>
+</head>
+<body>
+  <div id="envelopeScreen" class="envelope-screen">
+    <div class="envelope-label">Nikoh To‘yiga Taklifnoma</div>
+    <div class="envelope-names">ANVARJON<br />&amp;<br />DILRABO</div>
+    <button id="sealBtn" type="button" class="seal-btn" aria-label="A va D muhrini bosib taklifnomani ochish">A &amp; D</button>
+    <div>
+      <button id="openBtn" type="button" class="open-btn">Taklifnomani ochish</button>
+    </div>
+  </div>
+
+  <main id="invitationCard" class="card-wrap">
+    <header class="hero">
+      <div class="top-bar">
+        <button id="musicBtn" type="button" class="music-pill">♪ To‘y marshi: O‘chirilgan</button>
+      </div>
+      <div class="hero-tag">Qadrli Mehmonimiz, Sizni Nikoh To‘yimizga Taklif Etamiz</div>
+      <h1 class="hero-names">ANVARJON &amp; DILRABO</h1>
+      <p class="hero-date">2026-yil 8-dekabr, seshanba • Ertalab soat 06:00 da boshlanadi</p>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Hurmatli Mehmonlar!</h2>
+      <p class="text">
+        Hayotimizdagi eng unutilmas va barakotli kun — nikoh to‘yimiz quvonchini siz aziz yaqinlarimiz bilan baham ko‘rishdan benihoya mamnun bo‘lamiz. To‘y marosimi <strong>2026-yil 8-dekabr, seshanba kuni ertalab soat 06:00 da</strong> boshlanadi.
+      </p>
+      <div class="countdown">
+        <div class="time-box"><div id="days" class="time-num">0</div><div class="time-lbl">Kun</div></div>
+        <div class="time-box"><div id="hours" class="time-num">0</div><div class="time-lbl">Soat</div></div>
+        <div class="time-box"><div id="minutes" class="time-num">0</div><div class="time-lbl">Daqiqa</div></div>
+        <div class="time-box"><div id="seconds" class="time-num">0</div><div class="time-lbl">Soniya</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">To‘yxona Manzili va Lokatsiya</h2>
+      <p class="text">
+        <strong>“Gulshan” to‘yxonasi</strong><br />
+        Farg‘ona viloyati, Farg‘ona tumani, Xonqiz shaharchasi
+      </p>
+      <p class="muted">Koordinatalar: <span id="coordsText">40.291991, 71.506830</span></p>
+      <div class="btn-row">
+        <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=40.291991,71.506830">Google Maps</a>
+        <a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="https://yandex.com/maps/?pt=71.506830,40.291991&z=16&l=map">Yandex Xarita</a>
+        <button id="copyCoordsBtn" type="button" class="btn btn-outline">Koordinatani nusxalash</button>
+        <button id="icsBtn" type="button" class="btn btn-outline">Taqvimga saqlash (.ics)</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Taklifnomani Ulashish</h2>
+      <p class="text">Tayyor taklifnoma matnini Telegram, WhatsApp yoki boshqa messenjerlar orqali yaqinlaringizga yuboring:</p>
+      <div class="btn-row">
+        <a id="tgShare" class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="#">Telegramda yuborish</a>
+        <a id="waShare" class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="#">WhatsAppda yuborish</a>
+        <button id="copyMsgBtn" type="button" class="btn btn-outline">Matnni nusxalash</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const VENUE_LAT = 40.291991;
+      const VENUE_LNG = 71.506830;
+      const WEDDING_DATE = new Date("2026-12-08T06:00:00+05:00");
+
+      const envelopeScreen = document.getElementById("envelopeScreen");
+      const invitationCard = document.getElementById("invitationCard");
+      const sealBtn = document.getElementById("sealBtn");
+      const openBtn = document.getElementById("openBtn");
+      const musicBtn = document.getElementById("musicBtn");
+      const copyCoordsBtn = document.getElementById("copyCoordsBtn");
+      const copyMsgBtn = document.getElementById("copyMsgBtn");
+      const icsBtn = document.getElementById("icsBtn");
+      const tgShare = document.getElementById("tgShare");
+      const waShare = document.getElementById("waShare");
+
+      let audioCtx = null;
+      let musicTimer = null;
+      let isPlaying = false;
+
+      const shareText =
+        "ANVARJON & DILRABO nikoh to‘yiga taklifnoma!\n" +
+        "Sana: 2026-yil 8-dekabr, seshanba\n" +
+        "Boshlanish vaqti: Ertalab soat 06:00\n" +
+        "Manzil: Farg‘ona viloyati, Farg‘ona tumani, Xonqiz shaharchasi, “Gulshan” to‘yxonasi\n" +
+        "Xarita: https://maps.google.com/?q=40.291991,71.506830";
+
+      tgShare.href = "https://t.me/share/url?url=" + encodeURIComponent("https://maps.google.com/?q=40.291991,71.506830") + "&text=" + encodeURIComponent(shareText);
+      waShare.href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+      const marchNotes = [
+        [261.63, 0.35], [349.23, 0.35], [349.23, 0.25], [349.23, 0.55],
+        [440.00, 0.35], [349.23, 0.35], [440.00, 0.70],
+        [523.25, 0.45], [440.00, 0.35], [349.23, 0.70]
+      ];
+
+      function playTone(freq, duration) {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+
+          const now = audioCtx.currentTime;
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (_) {}
+      }
+
+      function startMusic() {
+        stopMusic();
+        isPlaying = true;
+        musicBtn.textContent = "♪ To‘y marshi: Yangramoqda";
+        let idx = 0;
+
+        function step() {
+          if (!isPlaying) return;
+          const [freq, dur] = marchNotes[idx % marchNotes.length];
+          playTone(freq, dur);
+          idx++;
+          musicTimer = setTimeout(step, dur * 1000 + 60);
+        }
+        step();
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        if (musicTimer) {
+          clearTimeout(musicTimer);
+          musicTimer = null;
+        }
+        musicBtn.textContent = "♪ To‘y marshi: O‘chirilgan";
+      }
+
+      function openInvitation() {
+        try {
+          envelopeScreen.style.display = "none";
+          invitationCard.classList.add("active");
+          startMusic();
+        } catch (_) {
+          envelopeScreen.style.display = "none";
+          invitationCard.style.display = "block";
+        }
+      }
+
+      sealBtn.addEventListener("click", openInvitation);
+      openBtn.addEventListener("click", openInvitation);
+
+      musicBtn.addEventListener("click", function () {
+        if (isPlaying) stopMusic();
+        else startMusic();
+      });
+
+      copyCoordsBtn.addEventListener("click", function () {
+        const text = VENUE_LAT + ", " + VENUE_LNG;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        copyCoordsBtn.textContent = "Nusxalandi!";
+        setTimeout(function () { copyCoordsBtn.textContent = "Koordinatani nusxalash"; }, 2000);
+      });
+
+      copyMsgBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText).catch(function () {});
+        }
+        copyMsgBtn.textContent = "Matn nusxalandi!";
+        setTimeout(function () { copyMsgBtn.textContent = "Matnni nusxalash"; }, 2000);
+      });
+
+      icsBtn.addEventListener("click", function () {
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "BEGIN:VEVENT",
+          "DTSTART:20261208T010000Z",
+          "DTEND:20261208T060000Z",
+          "SUMMARY:ANVARJON & DILRABO — Nikoh To‘yi",
+          "LOCATION:Gulshan toyxonasi, Xonqiz shaharchasi, Farg‘ona tumani, Farg‘ona viloyati",
+          "GEO:" + VENUE_LAT + ";" + VENUE_LNG,
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "anvarjon-dilrabo-toy.ics";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      function updateCountdown() {
+        const diff = WEDDING_DATE.getTime() - Date.now();
+        const safe = Math.max(0, diff);
+        document.getElementById("days").textContent = Math.floor(safe / (1000 * 60 * 60 * 24));
+        document.getElementById("hours").textContent = Math.floor((safe / (1000 * 60 * 60)) % 24);
+        document.getElementById("minutes").textContent = Math.floor((safe / (1000 * 60)) % 60);
+        document.getElementById("seconds").textContent = Math.floor((safe / 1000) % 60);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
